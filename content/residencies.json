@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "home-base-residency",
+    "name": "Home Base Residency",
+    "subtext": "During Devcon 2026",
+    "organisation": "",
+    "location": "",
+    "date": "During Devcon 2026",
+    "description": "I spent time living and building alongside other people during Devcon 2026. It was lovely to be around curious builders, exchange ideas, meet new people and experience a different environment.",
+    "workedOn": "",
+    "peopleMet": [],
+    "links": [
+      {
+        "label": "Home Base on X",
+        "url": "https://x.com/homebasedotlove?s=20"
+      }
+    ],
+    "embeddedPosts": [
+      "https://x.com/homebasedotlove/status/2117478521488691538?a=-q2Q45In7C_RTbVrfEg&s=20",
+      "https://x.com/homebasedotlove/status/2118076043152310568?a=WGZcmDZZ6rK-CEKGI8s&s=20",
+      "https://x.com/homebasedotlove/status/2119444983367323711?a=2kjMZoHGRv4dN8TLcPI&s=20"
+    ],
+    "photos": [],
+    "notes": ""
+  },
+  {
+    "slug": "hacker-house-goa",
+    "name": "Hacker House Goa",
+    "subtext": "October 2026",
+    "organisation": "",
+    "location": "Goa",
+    "date": "October 2026",
+    "description": "I spent time living and building alongside other founders and creatives at Hacker House Goa. It was a lovely change of environment, meeting people with different ideas, sharing conversations and getting inspired by what everyone was working on. Being surrounded by curious, like-minded people always makes me want to explore more and keep building.",
+    "workedOn": "",
+    "peopleMet": [],
+    "links": [
+      {
+        "label": "247pm Studio on X",
+        "url": "https://x.com/247pmstudio?s=20"
+      }
+    ],
+    "embeddedPosts": [],
+    "photos": [],
+    "notes": ""
+  },
+  {
+    "slug": "tso-labs",
+    "name": "TSO Labs",
+    "subtext": "Edge City, October 2026",
+    "organisation": "",
+    "location": "Edge City",
+    "date": "October 2026",
+    "description": "I spent three days exploring the relationship between self, other and the world. I explored practices like breathwork, somatics, sound healing, movement and balance, while testing two devices and experiencing how different practices could be observed through the body. It was interesting to bring together technology, personal awareness and human experiences. I also got to live alongside a curious group of people, which made the experience even more meaningful.",
+    "detailsTitle": "Experience structure",
+    "details": [
+      "Self: arriving, settling and establishing a baseline.",
+      "Other: becoming more aware of the people around us.",
+      "World: reflecting on what we take forward."
+    ],
+    "detailsNote": "Sensors tracked aspects like heart rhythm, breathing and sleep. Voice notes, self-ratings and practitioner observations were also part of the experiment. The idea was to bring personal experiences and recorded observations together, while keeping individual interpretation important.",
+    "workedOn": "",
+    "peopleMet": [],
+    "links": [],
+    "embeddedPosts": [],
+    "photos": [],
+    "notes": ""
+  },
+  {
+    "slug": "stellar-builder-residency",
+    "name": "Stellar Builder Residency",
+    "subtext": "August 2026",
+    "organisation": "",
+    "location": "",
+    "date": "August 2026",
+    "description": "I spent time building and learning within the Stellar ecosystem, surrounded by other builders. It was a chance to exchange ideas, explore new technology and experience an environment where being around curious, like-minded people makes you want to keep building.",
+    "workedOn": "",
+    "peopleMet": [],
+    "links": [
+      {
+        "label": "Stellar India on X",
+        "url": "https://x.com/IND_stellar?s=20"
+      }
+    ],
+    "embeddedPosts": [
+      "https://x.com/IND_stellar/status/2094664744724734327?a=gT98Iy6jOSCDcFWD5tI&s=20"
+    ],
+    "photos": [],
+    "notes": ""
+  }
+]

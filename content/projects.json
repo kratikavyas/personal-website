@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "irl",
+    "name": "IRL",
+    "shortDescription": "An airport layover app helping travellers connect with other people whose journeys overlap, based on shared interests.",
+    "detailedDescription": "",
+    "date": "",
+    "website": "https://inbetween-ebon.vercel.app/",
+    "github": "",
+    "technologies": [],
+    "links": [],
+    "photos": [],
+    "notes": ""
+  },
+  {
+    "slug": "kairo",
+    "name": "KAIRO",
+    "shortDescription": "A WhatsApp CRM and AI operating system for small businesses.",
+    "detailedDescription": "",
+    "date": "",
+    "website": "",
+    "github": "https://github.com/kratikavyas/kairo",
+    "technologies": [],
+    "links": [],
+    "photos": [],
+    "notes": ""
+  },
+  {
+    "slug": "yearbook-26",
+    "name": "yearbook '26",
+    "shortDescription": "A personal, customizable year-in-review experience to document memories, people, experiences and moments.",
+    "detailedDescription": "",
+    "date": "",
+    "website": "",
+    "github": "https://github.com/kratikavyas/yearbook-26",
+    "technologies": [],
+    "links": [],
+    "photos": [],
+    "notes": ""
+  },
+  {
+    "slug": "nomadly",
+    "name": "Nomadly",
+    "shortDescription": "Nomadly replaces generic travel lists with deep, AI-researched itineraries. We uncover hidden tea masters, secluded cliff walks, authentic neighbourhood dining, local recommendations and travel plans tailored to your exact dates.",
+    "detailedDescription": "",
+    "date": "",
+    "website": "https://nomadly-sigma.vercel.app/",
+    "github": "",
+    "technologies": [],
+    "links": [],
+    "photos": [],
+    "notes": ""
+  }
+]

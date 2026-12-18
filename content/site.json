@@ -1,0 +1,35 @@
+{
+  "name": "Kratika",
+  "subtitle": "aka KT",
+  "intro": {
+    "title": "hello world 🫧",
+    "body": "Just figuring things out, building things along the way, and seeing where the world takes me.",
+    "subtext": "Computer Science Engineer '26. Creative technologist and designer, exploring the internet, the world, and myself along the way."
+  },
+  "socialLinks": [
+    {
+      "label": "X",
+      "url": "https://x.com/kratika1324"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/kratika-vyas4444-profile"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/kratikavyas"
+    },
+    {
+      "label": "Behance",
+      "url": "https://www.behance.net/kratikavyas"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:kratikavyas08@gmail.com"
+    }
+  ],
+  "meta": {
+    "title": "Kratika (aka KT)",
+    "description": "A personal notebook on the internet."
+  }
+}
