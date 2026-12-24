@@ -27,6 +27,11 @@ export function NotebookHome({ intro, folders, notes }: NotebookHomeProps) {
     <div className="flex-1 flex flex-col justify-between gap-12">
       <div className="space-y-8">
         <section aria-label="Introduction" className="space-y-2.5 text-left">
+        {intro.greeting ? (
+          <p className="text-[13px] tracking-[0.01em] text-[var(--text-muted)]">
+            {intro.greeting}
+          </p>
+        ) : null}
         <h1 className="text-[24px] sm:text-[26px] font-semibold tracking-[-0.02em] leading-[1.25] text-[var(--text)]">
           {intro.title}
         </h1>

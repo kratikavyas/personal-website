@@ -2,9 +2,10 @@
   "name": "Kratika",
   "subtitle": "aka KT",
   "intro": {
-    "title": "hello world 🫧",
+    "greeting": "hello world 🫧",
+    "title": "HI, I'm Kratika.",
     "body": "",
-    "subtext": "Computer Science Engineer ’26, creative technologist, and designer. Exploring the internet, the world, and a little bit of myself along the way."
+    "subtext": "Computer Science Engineer ’26, creative technologist, & designer. Exploring the internet, the world, & a little bit of myself along the way."
   },
   "socialLinks": [
     {

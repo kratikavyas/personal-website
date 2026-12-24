@@ -21,6 +21,7 @@ export interface SiteConfig {
   name: string;
   subtitle: string;
   intro: {
+    greeting?: string;
     title: string;
     body: string;
     subtext?: string;
