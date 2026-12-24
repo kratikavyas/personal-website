@@ -156,9 +156,17 @@ export function XPostEmbeds({ urls }: { urls?: string[] }) {
 
   if (!urls || urls.length === 0) return null;
 
+  const seenIds = new Set<string>();
+  const uniqueUrls = urls.filter((url) => {
+    const id = extractTweetId(url) || url;
+    if (seenIds.has(id)) return false;
+    seenIds.add(id);
+    return true;
+  });
+
   return (
     <section aria-label="Shared posts" className="space-y-4">
-      {urls.map((url) => (
+      {uniqueUrls.map((url) => (
         <SingleXPost key={url} url={url} theme={theme} />
       ))}
     </section>
