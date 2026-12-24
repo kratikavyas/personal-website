@@ -141,7 +141,8 @@ export default async function NoteDetailPage({
 
     const metaParts = [
       folderConfig.label,
-      residency.subtext || residency.date,
+      residency.location,
+      residency.date || residency.subtext,
       residency.organisation,
     ].filter(Boolean);
 
