@@ -6,7 +6,7 @@
     "detailedDescription": "Lock USDC in a zero-knowledge smart contract. Recipients claim in seconds with Face ID. No seed phrases, wallet extensions or account setup. Unclaimed funds are reclaimable by the sender.\n\n### Highlights\n- 256-bit claim secret isolated in the URL hash.\n- Biometric passkey claims using WebAuthn P-256.\n- Non-custodial smart contract architecture.\n- Timeout-based fund recovery.\n- Shipped on mainnet during Stellar Builder Residency.",
     "date": "",
     "website": "https://drop-payy-nine.vercel.app/",
-    "github": "",
+    "github": "https://github.com/kratikavyas/DropPay",
     "technologies": [],
     "links": [],
     "photos": [],
