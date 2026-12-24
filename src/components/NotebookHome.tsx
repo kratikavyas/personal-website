@@ -30,9 +30,11 @@ export function NotebookHome({ intro, folders, notes }: NotebookHomeProps) {
         <h1 className="text-[24px] sm:text-[26px] font-semibold tracking-[-0.02em] leading-[1.25] text-[var(--text)]">
           {intro.title}
         </h1>
-        <p className="text-[15.5px] leading-[1.6] text-[var(--text)]">
-          {intro.body}
-        </p>
+        {intro.body ? (
+          <p className="text-[15.5px] leading-[1.6] text-[var(--text)]">
+            {intro.body}
+          </p>
+        ) : null}
         {intro.subtext ? (
           <p className="text-[13.5px] leading-[1.6] text-[var(--text-secondary)]">
             {intro.subtext}
