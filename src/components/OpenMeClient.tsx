@@ -3,12 +3,16 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
+import { CloudNote } from "./CloudNote";
 import { ChevronLeftIcon } from "./Icons";
 
 interface OpenMeLockScreenProps {
   twitterUrl: string;
   emailUrl: string;
 }
+
+const INCORRECT_PASSWORD_MESSAGE =
+  "Hmm, not quite. 🫣\nLooks like you'll have to ask me for the password. There's no other way around it 🎄";
 
 export function OpenMeLockScreen({
   twitterUrl,
@@ -42,10 +46,7 @@ export function OpenMeLockScreen({
       const data = (await res.json().catch(() => ({}))) as { error?: string };
 
       if (!res.ok) {
-        setError(
-          data.error ||
-            "Hmm, not quite. 🫣\nLooks like you'll have to ask me for the password. There's no other way around it, haha.",
-        );
+        setError(data.error || INCORRECT_PASSWORD_MESSAGE);
         setSubmitting(false);
         return;
       }
@@ -73,13 +74,11 @@ export function OpenMeLockScreen({
           <h1 className="text-[23px] sm:text-[26px] font-semibold tracking-[-0.02em] leading-[1.25] text-[var(--text)]">
             Well, hello there, you curious mind. Caught you snooping? 🫧
           </h1>
-          <div className="space-y-1 text-[14.5px] leading-[1.6] text-[var(--text-secondary)]">
-            <p>You found a little corner of my internet.</p>
-            <p>
-              Some things feel a little too personal for the entire internet,
-              but I&apos;m happy to share them with the right people.
-            </p>
-          </div>
+          <p className="text-[14.5px] leading-[1.6] text-[var(--text-secondary)]">
+            You found a little corner of my internet. Some things feel a little
+            too personal for the entire internet, but I&apos;m happy to share
+            them with the right people.
+          </p>
         </div>
       </div>
 
@@ -117,60 +116,51 @@ export function OpenMeLockScreen({
       </form>
 
       <section aria-label="A note from Kratika" className="pt-2 pb-4">
-        <div className="pl-2 space-y-1.5 mb-6">
+        <div className="pl-3 space-y-1.5 mb-2">
           <p className="font-handwritten text-[15px] text-[var(--text-muted)]">
             what&apos;s inside 👀
           </p>
-          <div aria-hidden="true" className="flex flex-col items-start gap-1.5 pl-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--cloud-bg)]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[var(--cloud-bg)] ml-2" />
+          <div
+            aria-hidden="true"
+            className="flex flex-col items-start gap-1.5 pl-4"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--cloud-bg)] border border-[var(--border)]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[var(--cloud-bg)] border border-[var(--border)] ml-2" />
           </div>
         </div>
 
-        <div className="relative max-w-[540px] px-1 sm:px-2 py-2">
-          {/* Organic monochromatic cloud puffs */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-            <div className="absolute inset-x-0 inset-y-2 rounded-[36px] bg-[var(--cloud-bg)]" />
-            <div className="absolute -top-3 left-7 w-24 h-14 rounded-full bg-[var(--cloud-bg)]" />
-            <div className="absolute -top-5 left-24 w-32 h-16 rounded-full bg-[var(--cloud-bg)]" />
-            <div className="absolute -top-3 right-12 w-28 h-14 rounded-full bg-[var(--cloud-bg)]" />
-            <div className="absolute -bottom-3 left-10 w-28 h-12 rounded-full bg-[var(--cloud-bg)]" />
-            <div className="absolute -bottom-4 left-36 w-32 h-14 rounded-full bg-[var(--cloud-bg)]" />
-            <div className="absolute -bottom-2.5 right-10 w-24 h-12 rounded-full bg-[var(--cloud-bg)]" />
-          </div>
+        <CloudNote>
+          <p>I know you don&apos;t have the password, haha 🧚🏻</p>
 
-          <div className="relative z-10 px-5 py-5 sm:px-7 sm:py-6 text-[14.5px] leading-[1.65] text-[var(--cloud-text)] space-y-3">
-            <p>I know you don&apos;t have the password, haha 🧚🏻</p>
+          <p>
+            You can text me on{" "}
+            <a
+              href={twitterUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium underline decoration-current/45 underline-offset-4 hover:opacity-70 transition-opacity duration-100"
+            >
+              Twitter
+            </a>{" "}
+            or send me an{" "}
+            <a
+              href={emailUrl}
+              className="font-medium underline decoration-current/45 underline-offset-4 hover:opacity-70 transition-opacity duration-100"
+            >
+              email
+            </a>{" "}
+            for the password.
+          </p>
 
-            <p>
-              You can text me on{" "}
-              <a
-                href={twitterUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium underline decoration-current/45 underline-offset-4 hover:opacity-70 transition-opacity duration-100"
-              >
-                Twitter
-              </a>{" "}
-              or send me an{" "}
-              <a
-                href={emailUrl}
-                className="font-medium underline decoration-current/45 underline-offset-4 hover:opacity-70 transition-opacity duration-100"
-              >
-                email
-              </a>{" "}
-              for the password.
-            </p>
+          <p>
+            &amp; if you&apos;re curious, there&apos;s a little more of me on
+            the other side: picture references, more about my residencies,
+            random thoughts, &amp; tiny life updates I don&apos;t usually share
+            online.
+          </p>
 
-            <p>
-              &amp; if you&apos;re curious, there&apos;s a little more of me on
-              the other side: pictures, more about my residencies, random
-              thoughts, and tiny life updates I don&apos;t usually share online.
-            </p>
-
-            <p>A fun little experiment I thought of, haha.</p>
-          </div>
-        </div>
+          <p>A fun little experiment I thought of 💌</p>
+        </CloudNote>
       </section>
     </div>
   );

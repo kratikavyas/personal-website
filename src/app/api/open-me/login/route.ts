@@ -48,7 +48,10 @@ export async function POST(request: NextRequest) {
 
   if (!isCornerConfigured()) {
     return NextResponse.json(
-      { error: "This corner isn't configured yet." },
+      {
+        error: "This corner isn't configured yet.",
+        code: "MISSING_ENV",
+      },
       { status: 503, headers: SECURE_HEADERS },
     );
   }
@@ -59,7 +62,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         error:
-          "Hmm, not quite. 🫣\nLooks like you'll have to ask me for the password. There's no other way around it, haha.",
+          "Hmm, not quite. 🫣\nLooks like you'll have to ask me for the password. There's no other way around it 🎄",
+        code: "INVALID_PASSWORD",
       },
       { status: 401, headers: SECURE_HEADERS },
     );
