@@ -24,8 +24,9 @@ export function NotebookHome({ intro, folders, notes }: NotebookHomeProps) {
     : [];
 
   return (
-    <div className="space-y-8">
-      <section aria-label="Introduction" className="space-y-2.5 text-left">
+    <div className="flex-1 flex flex-col justify-between gap-12">
+      <div className="space-y-8">
+        <section aria-label="Introduction" className="space-y-2.5 text-left">
         <h1 className="text-[24px] sm:text-[26px] font-semibold tracking-[-0.02em] leading-[1.25] text-[var(--text)]">
           {intro.title}
         </h1>
@@ -149,9 +150,10 @@ export function NotebookHome({ intro, folders, notes }: NotebookHomeProps) {
           </ul>
         </section>
       )}
+      </div>
 
-      <footer className="pt-2 text-[12.5px] text-[var(--text-muted)]">
-        stay hydrated 💧
+      <footer className="pt-4 text-center text-[12px] tracking-[0.04em] text-[var(--text-muted)]">
+        STAY HYDRATED 🍸
       </footer>
     </div>
   );

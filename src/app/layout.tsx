@@ -41,9 +41,9 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="antialiased">
-        <div className="max-w-[660px] mx-auto px-4 sm:px-6 pt-7 sm:pt-11 pb-16">
+        <div className="min-h-[100dvh] flex flex-col max-w-[660px] mx-auto px-4 sm:px-6 pt-7 sm:pt-11 pb-8 sm:pb-10">
           <Header site={site} />
-          <main>{children}</main>
+          <main className="flex-1 flex flex-col">{children}</main>
         </div>
       </body>
     </html>
