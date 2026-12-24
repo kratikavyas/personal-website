@@ -149,6 +149,10 @@ export function NotebookHome({ intro, folders, notes }: NotebookHomeProps) {
           </ul>
         </section>
       )}
+
+      <footer className="pt-2 text-[12.5px] text-[var(--text-muted)]">
+        stay hydrated 💧
+      </footer>
     </div>
   );
 }
