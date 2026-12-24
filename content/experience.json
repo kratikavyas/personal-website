@@ -5,9 +5,14 @@
     "role": "Graphic Design Intern",
     "type": "",
     "date": "August 2025 to March 2026",
-    "description": "",
+    "description": "Designed creative assets, visual campaigns and digital experiences. Worked closely with the founding team across graphic design and UI/UX.",
     "responsibilities": [],
-    "links": [],
+    "links": [
+      {
+        "label": "Website",
+        "url": "https://www.studiofolklore.in/"
+      }
+    ],
     "photos": [],
     "notes": ""
   },
@@ -17,7 +22,7 @@
     "role": "Researcher and Content Writer",
     "type": "",
     "date": "",
-    "description": "",
+    "description": "Conducted research and created editorial content, collaborating with writers and designers on digital publications.",
     "responsibilities": [],
     "links": [],
     "photos": [],
@@ -35,6 +40,30 @@
       "label": "Mural photograph (to be added)",
       "path": "/images/experience/mood-indigo-mural.jpg"
     },
+    "responsibilities": [],
+    "links": [],
+    "photos": [],
+    "notes": ""
+  },
+  {
+    "slug": "tads-education",
+    "organisation": "TADS Education",
+    "role": "Ambassador",
+    "type": "",
+    "date": "January 2020 – July 2021 · Remote",
+    "description": "Engaged with student communities to strengthen outreach, brand visibility and participation. Supported learning initiatives and helped foster meaningful connections.",
+    "responsibilities": [],
+    "links": [],
+    "photos": [],
+    "notes": ""
+  },
+  {
+    "slug": "international-conference-associate",
+    "organisation": "International Conference Associate",
+    "role": "MUN Ambassador, Megalos Symposium Jeunesse Conclave (MSJC)",
+    "type": "",
+    "date": "November 2020 – June 2021",
+    "description": "Supported international Model United Nations conferences, fostering cross-cultural collaboration and strengthening engagement across diverse student communities.",
     "responsibilities": [],
     "links": [],
     "photos": [],
