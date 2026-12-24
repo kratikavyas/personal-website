@@ -53,12 +53,34 @@ export function Header({ site }: { site: SiteConfig }) {
           }
 
           const isMail = href.startsWith("mailto:");
+          if (isMail) {
+            const emailAddress = href.replace(/^mailto:/i, "");
+            return (
+              <span key={item.label} className="relative inline-flex group">
+                <a
+                  href={href}
+                  aria-describedby="email-tooltip"
+                  className="text-[13px] text-[var(--text-secondary)] hover:text-[var(--accent)] focus-visible:text-[var(--accent)] focus:outline-none underline decoration-[var(--border)] underline-offset-4 hover:decoration-[var(--accent)] focus-visible:decoration-[var(--accent)] transition-colors duration-100"
+                >
+                  {item.label}
+                </a>
+                <span
+                  id="email-tooltip"
+                  role="tooltip"
+                  className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 z-20 whitespace-nowrap rounded-[6px] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[11.5px] text-[var(--text)] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-100"
+                >
+                  {emailAddress}
+                </span>
+              </span>
+            );
+          }
+
           return (
             <a
               key={item.label}
               href={href}
-              target={isMail ? undefined : "_blank"}
-              rel={isMail ? undefined : "noopener noreferrer"}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-[13px] text-[var(--text-secondary)] hover:text-[var(--accent)] underline decoration-[var(--border)] underline-offset-4 hover:decoration-[var(--accent)] transition-colors duration-100"
             >
               {item.label}
