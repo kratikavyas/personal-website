@@ -154,6 +154,36 @@ export function getResidencies(): ResidencyEntry[] {
   });
 }
 
+const IMAGE_EXTENSIONS = new Set([
+  ".jpg",
+  ".jpeg",
+  ".png",
+  ".webp",
+  ".avif",
+  ".gif",
+]);
+
+function getPublicImageDirPhotos(
+  relativeDir: string,
+  defaultAlt: string,
+): PhotoItem[] {
+  const dirPath = path.join(process.cwd(), "public", "images", relativeDir);
+  if (!fs.existsSync(dirPath)) return [];
+
+  return fs
+    .readdirSync(dirPath)
+    .filter((file) => {
+      if (file.startsWith(".")) return false;
+      const ext = path.extname(file).toLowerCase();
+      return IMAGE_EXTENSIONS.has(ext);
+    })
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .map((file) => ({
+      src: `/images/${relativeDir}/${encodeURIComponent(file)}`,
+      alt: defaultAlt,
+    }));
+}
+
 export function getExperiences(): ExperienceEntry[] {
   const items = readJsonFile<Partial<ExperienceEntry>[]>(
     "experience.json",
@@ -162,9 +192,22 @@ export function getExperiences(): ExperienceEntry[] {
   return items.map((item, index) => {
     const organisation =
       item.organisation?.trim() || `Experience ${index + 1}`;
+    const slug =
+      item.slug?.trim() || slugify(organisation) || `experience-${index + 1}`;
+
+    const configuredPhotos = normalizePhotos(item.photos);
+    const folderPhotos =
+      slug === "mood-indigo-iit-bombay"
+        ? getPublicImageDirPhotos("mood-indigo", `${organisation} photograph`)
+        : [];
+    const seenSrc = new Set(configuredPhotos.map((p) => p.src));
+    const photos = [
+      ...configuredPhotos,
+      ...folderPhotos.filter((p) => !seenSrc.has(p.src)),
+    ];
+
     return {
-      slug:
-        item.slug?.trim() || slugify(organisation) || `experience-${index + 1}`,
+      slug,
       organisation,
       role: item.role?.trim() || "",
       type: item.type?.trim() || "",
@@ -175,7 +218,7 @@ export function getExperiences(): ExperienceEntry[] {
         item.imageSlot && item.imageSlot.label ? item.imageSlot : null,
       responsibilities: normalizeStringArray(item.responsibilities),
       links: normalizeLinks(item.links),
-      photos: normalizePhotos(item.photos),
+      photos,
       notes: item.notes?.trim() || "",
     };
   });

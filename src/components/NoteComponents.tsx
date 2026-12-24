@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { renderMarkdown } from "@/lib/markdown";
-import type { FolderId, LinkItem, PhotoItem } from "@/lib/types";
+import type { FolderId, LinkItem } from "@/lib/types";
 import { ChevronLeftIcon } from "./Icons";
 
 export function NoteBackNav({
@@ -64,35 +64,7 @@ export function NoteLinks({ links }: { links: LinkItem[] }) {
   );
 }
 
-export function PhotoGallery({ photos }: { photos?: PhotoItem[] }) {
-  if (!photos || photos.length === 0) return null;
-
-  return (
-    <section aria-label="Photographs" className="space-y-5 pt-2">
-      <h2 className="text-[12px] font-medium uppercase tracking-[0.04em] text-[var(--text-muted)]">
-        Photographs
-      </h2>
-      <div className="space-y-6">
-        {photos.map((photo, index) => (
-          <figure key={`${photo.src}-${index}`} className="space-y-2">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={photo.src}
-              alt={photo.alt || photo.caption || "Photograph"}
-              loading="lazy"
-              className="w-full h-auto max-h-[540px] object-contain rounded-[8px] border border-[var(--border)] bg-[var(--surface)]"
-            />
-            {photo.caption ? (
-              <figcaption className="text-[13px] text-[var(--text-secondary)] leading-[1.5]">
-                {photo.caption}
-              </figcaption>
-            ) : null}
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
+export { PhotoGallery } from "./PhotoGallery";
 
 export function NoteSection({
   title,
