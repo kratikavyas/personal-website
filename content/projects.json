@@ -41,9 +41,14 @@
     "detailedDescription": "",
     "date": "",
     "website": "",
-    "github": "https://github.com/kratikavyas/kairo",
+    "github": "",
     "technologies": [],
-    "links": [],
+    "links": [
+      {
+        "label": "Live project",
+        "url": "https://kairo-lovat.vercel.app/"
+      }
+    ],
     "photos": [],
     "notes": ""
   },
