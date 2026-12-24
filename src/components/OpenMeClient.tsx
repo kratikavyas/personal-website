@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ChevronLeftIcon } from "./Icons";
 
 interface OpenMeLockScreenProps {
@@ -15,13 +15,19 @@ export function OpenMeLockScreen({
   emailUrl,
 }: OpenMeLockScreenProps) {
   const router = useRouter();
+  const inputRef = useRef<HTMLInputElement | null>(null);
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!password.trim() || submitting) return;
+    if (submitting) return;
+
+    if (!password.trim()) {
+      inputRef.current?.focus();
+      return;
+    }
 
     setSubmitting(true);
     setError("");
@@ -36,7 +42,10 @@ export function OpenMeLockScreen({
       const data = (await res.json().catch(() => ({}))) as { error?: string };
 
       if (!res.ok) {
-        setError(data.error || "That's not the secret.");
+        setError(
+          data.error ||
+            "Hmm, not quite. 🫣\nLooks like you'll have to ask me for the password. There's no other way around it, haha.",
+        );
         setSubmitting(false);
         return;
       }
@@ -60,20 +69,24 @@ export function OpenMeLockScreen({
           <span>Folders</span>
         </Link>
 
-        <div className="mt-4 space-y-2">
-          <h1 className="text-[24px] sm:text-[26px] font-semibold tracking-[-0.02em] leading-[1.25] text-[var(--text)]">
-            hello, you. 🫧
+        <div className="mt-4 space-y-2.5">
+          <h1 className="text-[23px] sm:text-[26px] font-semibold tracking-[-0.02em] leading-[1.25] text-[var(--text)]">
+            Well, hello there, you curious mind. Caught you snooping? 🫧
           </h1>
-          <p className="text-[14.5px] leading-[1.6] text-[var(--text-secondary)]">
-            Some things feel a little too personal for the entire internet, but
-            I&apos;m happy to share them with the right people.
-          </p>
+          <div className="space-y-1 text-[14.5px] leading-[1.6] text-[var(--text-secondary)]">
+            <p>You found a little corner of my internet.</p>
+            <p>
+              Some things feel a little too personal for the entire internet,
+              but I&apos;m happy to share them with the right people.
+            </p>
+          </div>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-2.5">
+      <form onSubmit={handleSubmit} className="space-y-3">
         <div className="flex flex-col sm:flex-row gap-2.5">
           <input
+            ref={inputRef}
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -81,74 +94,82 @@ export function OpenMeLockScreen({
             aria-label="Password"
             autoComplete="current-password"
             disabled={submitting}
-            className="flex-1 rounded-[9px] border border-[var(--border)] bg-[var(--input-bg)] px-3.5 py-2.5 text-[14px] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)] transition-colors duration-100"
+            className="flex-1 rounded-[10px] border border-[var(--border)] bg-[var(--input-bg)] px-3.5 py-2.5 text-[14px] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-1 focus:ring-[var(--text)] transition-colors duration-100"
           />
           <button
             type="submit"
-            disabled={submitting || !password.trim()}
-            className="rounded-[9px] bg-[var(--btn-bg)] px-4 py-2.5 text-[14px] font-medium text-[var(--btn-text)] hover:opacity-90 disabled:opacity-50 transition-opacity duration-100 cursor-pointer shrink-0"
+            disabled={submitting}
+            aria-busy={submitting}
+            className="rounded-[10px] bg-[var(--btn-bg)] px-5 py-2.5 text-[14px] font-semibold tracking-[-0.01em] text-[var(--btn-text)] hover:opacity-90 hover:scale-[1.015] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--text)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] disabled:opacity-60 transition-all duration-150 ease-out cursor-pointer shrink-0"
           >
-            {submitting ? "Checking..." : "Let me in"}
+            {submitting ? "Checking..." : "Let me in ✨"}
           </button>
         </div>
 
         {error ? (
-          <p role="alert" className="text-[13px] text-[var(--accent)] px-0.5">
+          <p
+            role="alert"
+            className="whitespace-pre-line text-[13.5px] leading-[1.55] text-[var(--text-secondary)] px-0.5"
+          >
             {error}
           </p>
         ) : null}
       </form>
 
-      <section aria-label="A note from Kratika" className="pt-2 space-y-2">
-        <p className="font-handwritten text-[14.5px] text-[var(--text-muted)] pl-1">
-          a little note from me 💭
-        </p>
-
-        <div className="relative max-w-[540px] rounded-[20px] rounded-bl-[6px] bg-[var(--bubble-bg)] text-[var(--bubble-text)] px-4 py-3.5 sm:px-5 sm:py-4 text-[14.5px] leading-[1.6] space-y-2.5">
-          <p>I know you don&apos;t have the password, haha.</p>
-
-          <p>
-            You can text me on{" "}
-            <a
-              href={twitterUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[var(--bubble-link)] underline decoration-current/40 underline-offset-4 hover:opacity-80 transition-opacity duration-100"
-            >
-              Twitter
-            </a>{" "}
-            or send me an{" "}
-            <a
-              href={emailUrl}
-              className="text-[var(--bubble-link)] underline decoration-current/40 underline-offset-4 hover:opacity-80 transition-opacity duration-100"
-            >
-              email
-            </a>{" "}
-            for the password 🧚🏻
+      <section aria-label="A note from Kratika" className="pt-2 pb-4">
+        <div className="pl-2 space-y-1.5 mb-6">
+          <p className="font-handwritten text-[15px] text-[var(--text-muted)]">
+            what&apos;s inside 👀
           </p>
+          <div aria-hidden="true" className="flex flex-col items-start gap-1.5 pl-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--cloud-bg)]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[var(--cloud-bg)] ml-2" />
+          </div>
+        </div>
 
-          <p>
-            &amp; if you&apos;re curious, there&apos;s a little more of me on
-            the other side: pictures, more about my residencies, voice notes,
-            random thoughts, and tiny life updates I don&apos;t usually share
-            online.
-          </p>
+        <div className="relative max-w-[540px] px-1 sm:px-2 py-2">
+          {/* Organic monochromatic cloud puffs */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+            <div className="absolute inset-x-0 inset-y-2 rounded-[36px] bg-[var(--cloud-bg)]" />
+            <div className="absolute -top-3 left-7 w-24 h-14 rounded-full bg-[var(--cloud-bg)]" />
+            <div className="absolute -top-5 left-24 w-32 h-16 rounded-full bg-[var(--cloud-bg)]" />
+            <div className="absolute -top-3 right-12 w-28 h-14 rounded-full bg-[var(--cloud-bg)]" />
+            <div className="absolute -bottom-3 left-10 w-28 h-12 rounded-full bg-[var(--cloud-bg)]" />
+            <div className="absolute -bottom-4 left-36 w-32 h-14 rounded-full bg-[var(--cloud-bg)]" />
+            <div className="absolute -bottom-2.5 right-10 w-24 h-12 rounded-full bg-[var(--cloud-bg)]" />
+          </div>
 
-          <p>
-            A slightly different version of me, I guess. A fun little experiment
-            I thought of, haha.
-          </p>
+          <div className="relative z-10 px-5 py-5 sm:px-7 sm:py-6 text-[14.5px] leading-[1.65] text-[var(--cloud-text)] space-y-3">
+            <p>I know you don&apos;t have the password, haha 🧚🏻</p>
 
-          <svg
-            viewBox="0 0 14 16"
-            aria-hidden="true"
-            className="w-3.5 h-4 absolute -left-[6px] bottom-0 pointer-events-none"
-          >
-            <path
-              d="M14 0C14 8.5 9 13.5 0.5 15.5C5.5 15.5 10.5 15.5 14 15.5V0Z"
-              fill="var(--bubble-bg)"
-            />
-          </svg>
+            <p>
+              You can text me on{" "}
+              <a
+                href={twitterUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium underline decoration-current/45 underline-offset-4 hover:opacity-70 transition-opacity duration-100"
+              >
+                Twitter
+              </a>{" "}
+              or send me an{" "}
+              <a
+                href={emailUrl}
+                className="font-medium underline decoration-current/45 underline-offset-4 hover:opacity-70 transition-opacity duration-100"
+              >
+                email
+              </a>{" "}
+              for the password.
+            </p>
+
+            <p>
+              &amp; if you&apos;re curious, there&apos;s a little more of me on
+              the other side: pictures, more about my residencies, random
+              thoughts, and tiny life updates I don&apos;t usually share online.
+            </p>
+
+            <p>A fun little experiment I thought of, haha.</p>
+          </div>
         </div>
       </section>
     </div>

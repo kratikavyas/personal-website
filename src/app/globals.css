@@ -13,11 +13,10 @@
   --accent: #b8860b;
   --accent-folder: #dfb027;
   --accent-subtle: rgba(184, 134, 11, 0.1);
-  --btn-bg: #1c1c1e;
+  --btn-bg: #000000;
   --btn-text: #ffffff;
-  --bubble-bg: #e9e9eb;
-  --bubble-text: #1c1c1e;
-  --bubble-link: #8a6200;
+  --cloud-bg: #ebe8de;
+  --cloud-text: #1c1c1e;
 }
 
 [data-theme="dark"] {
@@ -33,10 +32,9 @@
   --accent-folder: #e0b12a;
   --accent-subtle: rgba(229, 184, 50, 0.12);
   --btn-bg: #ffffff;
-  --btn-text: #171719;
-  --bubble-bg: #262629;
-  --bubble-text: #efede6;
-  --bubble-link: #e5b832;
+  --btn-text: #000000;
+  --cloud-bg: #242428;
+  --cloud-text: #efede6;
 }
 
 html {

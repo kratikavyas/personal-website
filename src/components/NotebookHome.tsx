@@ -162,9 +162,15 @@ export function NotebookHome({ intro, folders, notes }: NotebookHomeProps) {
       <div className="pt-4 flex flex-col items-center gap-3">
         <Link
           href="/open-me"
-          className="text-[14px] text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors duration-100"
+          className="group inline-flex items-center gap-1.5 text-[15px] text-[var(--text-secondary)] hover:text-[var(--text)] hover:-translate-y-0.5 transition-all duration-150 ease-out"
         >
-          💌 open me 💌
+          <span
+            aria-hidden="true"
+            className="inline-block transition-transform duration-150 ease-out group-hover:-rotate-6 group-hover:scale-110"
+          >
+            💌
+          </span>
+          <span>but wait, there&apos;s more</span>
         </Link>
         <footer className="text-center text-[12px] tracking-[0.04em] text-[var(--text-muted)]">
           STAY HYDRATED 🍸

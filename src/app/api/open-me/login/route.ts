@@ -57,7 +57,10 @@ export async function POST(request: NextRequest) {
     recordFailedAttempt(ip);
     await new Promise((resolve) => setTimeout(resolve, 200));
     return NextResponse.json(
-      { error: "That's not the secret." },
+      {
+        error:
+          "Hmm, not quite. 🫣\nLooks like you'll have to ask me for the password. There's no other way around it, haha.",
+      },
       { status: 401, headers: SECURE_HEADERS },
     );
   }
