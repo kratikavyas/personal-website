@@ -171,3 +171,34 @@ body {
   border: 1px solid var(--border);
   margin: 1rem 0;
 }
+
+.font-handwritten {
+  font-family:
+    "Bradley Hand",
+    "Segoe Print",
+    "Snell Roundhand",
+    ui-serif,
+    Georgia,
+    serif;
+}
+
+@keyframes noteFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-note-enter {
+  animation: noteFadeIn 240ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-note-enter {
+    animation: none;
+  }
+}

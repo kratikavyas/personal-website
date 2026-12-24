@@ -159,9 +159,17 @@ export function NotebookHome({ intro, folders, notes }: NotebookHomeProps) {
       )}
       </div>
 
-      <footer className="pt-4 text-center text-[12px] tracking-[0.04em] text-[var(--text-muted)]">
-        STAY HYDRATED 🍸
-      </footer>
+      <div className="pt-4 flex flex-col items-center gap-3">
+        <Link
+          href="/open-me"
+          className="text-[13px] text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors duration-100"
+        >
+          📬 open me
+        </Link>
+        <footer className="text-center text-[12px] tracking-[0.04em] text-[var(--text-muted)]">
+          STAY HYDRATED 🍸
+        </footer>
+      </div>
     </div>
   );
 }
