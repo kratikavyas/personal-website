@@ -44,18 +44,9 @@ async function ProtectedCornerGate() {
       "Email",
       "mailto:kratikavyas08@gmail.com",
     );
-    const calUrl = getSocialUrl(
-      site.socialLinks,
-      "Cal",
-      "https://cal.com/kratika-vyas-vyhoz8/15min",
-    );
 
     return (
-      <OpenMeLockScreen
-        twitterUrl={twitterUrl}
-        emailUrl={emailUrl}
-        calUrl={calUrl}
-      />
+      <OpenMeLockScreen twitterUrl={twitterUrl} emailUrl={emailUrl} />
     );
   }
 

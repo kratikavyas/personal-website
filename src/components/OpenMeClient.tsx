@@ -8,13 +8,11 @@ import { ChevronLeftIcon } from "./Icons";
 interface OpenMeLockScreenProps {
   twitterUrl: string;
   emailUrl: string;
-  calUrl: string;
 }
 
 export function OpenMeLockScreen({
   twitterUrl,
   emailUrl,
-  calUrl,
 }: OpenMeLockScreenProps) {
   const router = useRouter();
   const [password, setPassword] = useState("");
@@ -88,7 +86,7 @@ export function OpenMeLockScreen({
           <button
             type="submit"
             disabled={submitting || !password.trim()}
-            className="rounded-[9px] bg-[var(--accent-folder)] px-4 py-2.5 text-[14px] font-medium text-[#1c1c1e] hover:opacity-90 disabled:opacity-50 transition-opacity duration-100 cursor-pointer shrink-0"
+            className="rounded-[9px] bg-[var(--btn-bg)] px-4 py-2.5 text-[14px] font-medium text-[var(--btn-text)] hover:opacity-90 disabled:opacity-50 transition-opacity duration-100 cursor-pointer shrink-0"
           >
             {submitting ? "Checking..." : "Let me in"}
           </button>
@@ -106,7 +104,7 @@ export function OpenMeLockScreen({
           a little note from me 💭
         </p>
 
-        <div className="relative rounded-[18px] rounded-bl-[5px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 sm:px-5 sm:py-4 text-[14px] leading-[1.65] text-[var(--text-secondary)] space-y-3">
+        <div className="relative max-w-[540px] rounded-[20px] rounded-bl-[6px] bg-[var(--bubble-bg)] text-[var(--bubble-text)] px-4 py-3.5 sm:px-5 sm:py-4 text-[14.5px] leading-[1.6] space-y-2.5">
           <p>I know you don&apos;t have the password, haha.</p>
 
           <p>
@@ -115,54 +113,40 @@ export function OpenMeLockScreen({
               href={twitterUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--accent)] underline decoration-[var(--border)] underline-offset-4 hover:decoration-[var(--accent)] transition-colors duration-100"
+              className="text-[var(--bubble-link)] underline decoration-current/40 underline-offset-4 hover:opacity-80 transition-opacity duration-100"
             >
               Twitter
-            </a>
-            , send me an{" "}
+            </a>{" "}
+            or send me an{" "}
             <a
               href={emailUrl}
-              className="text-[var(--accent)] underline decoration-[var(--border)] underline-offset-4 hover:decoration-[var(--accent)] transition-colors duration-100"
+              className="text-[var(--bubble-link)] underline decoration-current/40 underline-offset-4 hover:opacity-80 transition-opacity duration-100"
             >
               email
-            </a>
-            , or even get on a{" "}
-            <a
-              href={calUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[var(--accent)] underline decoration-[var(--border)] underline-offset-4 hover:decoration-[var(--accent)] transition-colors duration-100"
-            >
-              call
             </a>{" "}
-            with me. Whatever feels natural. I&apos;m always open to chat.
+            for the password 🧚🏻
           </p>
 
           <p>
-            And if you&apos;re curious, there&apos;s a little more of me on the
-            other side: voice notes, pictures, more about my residencies, things
-            I&apos;ve been thinking about, and tiny life updates I don&apos;t
-            usually share online.
+            &amp; if you&apos;re curious, there&apos;s a little more of me on
+            the other side: pictures, more about my residencies, voice notes,
+            random thoughts, and tiny life updates I don&apos;t usually share
+            online.
           </p>
 
-          <p className="text-[var(--text)]">
-            A slightly different version of me, I guess.
+          <p>
+            A slightly different version of me, I guess. A fun little experiment
+            I thought of, haha.
           </p>
 
           <svg
-            viewBox="0 0 12 12"
+            viewBox="0 0 14 16"
             aria-hidden="true"
-            className="w-3 h-3 absolute -left-[6px] -bottom-[1px]"
+            className="w-3.5 h-4 absolute -left-[6px] bottom-0 pointer-events-none"
           >
             <path
-              d="M11 0C11 6.5 7 10.5 0.5 11.5C4.5 11.5 8 11.5 12 11.5V0H11Z"
-              fill="var(--surface)"
-            />
-            <path
-              d="M11 0C11 6.5 7 10.5 0.5 11.5"
-              fill="none"
-              stroke="var(--border)"
-              strokeWidth="1"
+              d="M14 0C14 8.5 9 13.5 0.5 15.5C5.5 15.5 10.5 15.5 14 15.5V0Z"
+              fill="var(--bubble-bg)"
             />
           </svg>
         </div>
