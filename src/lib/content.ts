@@ -136,6 +136,7 @@ export function getResidencies(): ResidencyEntry[] {
     return {
       slug: item.slug?.trim() || slugify(name) || `residency-${index + 1}`,
       name,
+      sticker: item.sticker?.trim() || "",
       subtext: item.subtext?.trim() || item.date?.trim() || "",
       organisation: item.organisation?.trim() || "",
       location: item.location?.trim() || "",
@@ -430,6 +431,7 @@ export function getFolderNoteSummaries(folderId: FolderId): NoteSummary[] {
         folderLabel: "Residencies",
         slug: r.slug,
         title: r.name,
+        sticker: r.sticker || "",
         preview: r.subtext || r.date || "",
         meta: "",
         searchText: [

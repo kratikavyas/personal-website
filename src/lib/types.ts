@@ -49,6 +49,7 @@ export interface ProjectEntry {
 export interface ResidencyEntry {
   slug: string;
   name: string;
+  sticker?: string;
   subtext?: string;
   organisation?: string;
   location?: string;
@@ -127,6 +128,7 @@ export interface NoteSummary {
   slug: string;
   href?: string;
   title: string;
+  sticker?: string;
   preview: string;
   meta?: string;
   searchText: string;

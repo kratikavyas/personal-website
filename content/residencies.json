@@ -2,6 +2,7 @@
   {
     "slug": "home-base-residency",
     "name": "Home Base Residency",
+    "sticker": "🩵",
     "subtext": "During Devcon, November 2026",
     "organisation": "",
     "location": "Mumbai, India",
@@ -37,6 +38,7 @@
   {
     "slug": "hacker-house-goa",
     "name": "Hacker House Goa",
+    "sticker": "🏝️",
     "subtext": "October 2026",
     "organisation": "",
     "location": "Goa, India",
@@ -57,6 +59,7 @@
   {
     "slug": "tso-labs",
     "name": "TSO Labs",
+    "sticker": "🧘🏻‍♀️",
     "subtext": "Edge City, October 2026",
     "organisation": "",
     "location": "Goa, India",
@@ -72,6 +75,7 @@
   {
     "slug": "stellar-builder-residency",
     "name": "Stellar Builder Residency",
+    "sticker": "👩🏻‍💻",
     "subtext": "August 2026",
     "organisation": "",
     "location": "Jaipur, India",

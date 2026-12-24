@@ -99,6 +99,14 @@ export function FolderView({
                 <div className="min-w-0 flex-1">
                   <div className="text-[15.5px] font-medium text-[var(--text)] leading-[1.35]">
                     {note.title}
+                    {note.sticker ? (
+                      <span
+                        aria-hidden="true"
+                        className="ml-1.5 text-[14px] font-normal align-baseline"
+                      >
+                        {note.sticker}
+                      </span>
+                    ) : null}
                   </div>
 
                   {note.preview ? (
