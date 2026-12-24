@@ -1,5 +1,27 @@
 [
   {
+    "slug": "solwill",
+    "name": "SolWill",
+    "shortDescription": "SolWill is an onchain inheritance vault built on Solana. Owners set a check-in window and deposit SOL. If the deadline passes without a check-in, the funds become claimable and are transferred to the designated beneficiary.",
+    "detailedDescription": "Built with Anchor and Next.js, it uses PDA-controlled vaults, onchain deadlines and permissionless claims. The frontend includes Phantom wallet integration, a live countdown and Solana Explorer links.\n\nSubmitted for the Dev4Pack hackathon.",
+    "date": "",
+    "website": "",
+    "github": "",
+    "technologies": [],
+    "links": [
+      {
+        "label": "Live project",
+        "url": "https://v0-solwill.vercel.app/"
+      },
+      {
+        "label": "Hackathon submission",
+        "url": "https://app.dev3pack.xyz/hackathon/projects/jx7an0mmptvyzreqkx267jq82s8k4jk0"
+      }
+    ],
+    "photos": [],
+    "notes": ""
+  },
+  {
     "slug": "irl",
     "name": "IRL",
     "shortDescription": "An airport layover app helping travellers connect with other people whose journeys overlap, based on shared interests.",
