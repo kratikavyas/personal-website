@@ -2,7 +2,7 @@
 
 A personal website designed like Apple Notes: simple folders, individual notes, text, links, and photographs.
 
-All content lives in `content/` and `public/images/`. You never need to edit React or UI components to add, update, reorder, or delete entries.
+All content lives in `content/` and `public/images/`.
 
 ---
 
